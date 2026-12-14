@@ -1,0 +1,18 @@
+# Opsional: backend dan AI; tetap diperlukan npm install frontend dan hardhat lokal.
+services:
+  api:
+    image: node:22-alpine
+    working_dir: /app
+    volumes: ["./backend:/app"]
+    command: sh -c "npm install && npm start"
+    ports: ["4000:4000"]
+    environment:
+      PORT: 4000
+      JWT_SECRET: "${JWT_SECRET:?Set JWT_SECRET kuat terlebih dahulu}"
+      AI_SERVICE_URL: http://ai:8000
+  ai:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes: ["./ai-service:/app"]
+    command: sh -c "pip install -r requirements.txt && uvicorn main:app --host 0.0.0.0 --port 8000"
+    ports: ["8000:8000"]

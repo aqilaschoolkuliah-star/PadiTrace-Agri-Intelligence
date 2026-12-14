@@ -1,0 +1,52 @@
+# Node.js
+node_modules/
+dist/
+build/
+.npm/
+
+# Python
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment dan API Key
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Private keys
+*.pem
+*.key
+
+# Blockchain generated files
+blockchain/artifacts/
+blockchain/cache/
+blockchain/deployments/
+
+# Local database dan uploads
+backend/data/
+uploads/
+*.sqlite3
+*.db
+
+# Backup
+*.bak
+*.backup
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# Logs
+*.log
+
+# Editor dan OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
